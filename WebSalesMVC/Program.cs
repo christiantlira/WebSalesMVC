@@ -14,6 +14,7 @@ builder.Services.AddDbContext<WebSalesMVCContext>(options => options.UseMySql(co
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<SeedingService>(); //Criei a classe no Data antes de adicionar aqui
 builder.Services.AddScoped<SellerService>();
+builder.Services.AddScoped<DepartmentService>();
 
 var app = builder.Build();
 
