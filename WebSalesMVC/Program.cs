@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 using WebSalesMVC.Data;
 using WebSalesMVC.Models;
 using WebSalesMVC.Services;
@@ -8,8 +10,6 @@ var connectionString = builder.Configuration.GetConnectionString("WebSalesMVCCon
 
 builder.Services.AddDbContext<WebSalesMVCContext>(options => options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
-
-
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<SeedingService>(); //Criei a classe no Data antes de adicionar aqui
@@ -18,6 +18,15 @@ builder.Services.AddScoped<DepartmentService>();
 
 var app = builder.Build();
 
+var enUS= new CultureInfo("en-US");
+var localizationOptions = new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(enUS),
+    SupportedCultures = new List<CultureInfo> { enUS },
+    SupportedUICultures = new List<CultureInfo> { enUS }
+};
+
+app.UseRequestLocalization(localizationOptions);
 
 // Equivalente ao "seedingService.Seed()" do Configure do professor
 if (app.Environment.IsDevelopment())
