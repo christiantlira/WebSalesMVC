@@ -1,4 +1,5 @@
-﻿using WebSalesMVC.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using WebSalesMVC.Models;
 
 namespace WebSalesMVC.Services
 {
@@ -10,9 +11,9 @@ namespace WebSalesMVC.Services
             _context = context;
         }
 
-        public List<Department> FindAll()
+        public async Task<List<Department>> FindAllAsync()
         {
-            return _context.Department.OrderBy(d => d.Name).ToList();
+            return await _context.Department.OrderBy(d => d.Name).ToListAsync();
         }
     }
 }
