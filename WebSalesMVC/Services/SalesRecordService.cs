@@ -47,7 +47,6 @@ namespace WebSalesMVC.Services
                 .OrderByDescending(x => x.Date)
                 .GroupBy(x => x.Seller.Department)
                 .ToListAsync();
-
         }
     }
 }
