@@ -135,7 +135,7 @@ WebSalesMVC/                    (raiz do repositório)
 ## Capturas de tela
 
 ![Lista de vendedores](images/sellers-list.png)
-![Formulário de novo vendedor com validação](docs/images/seller-create-validation.png)
+![Formulário de novo vendedor com validação](images/seller-create-validation.png)
 ![Lista de departamentos](images/departments-list.png)
 ![Pesquisa simples de vendas](images/simple-search.png)
 ![Pesquisa agrupada por departamento](images/grouping-search.png)
